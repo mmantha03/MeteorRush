@@ -1,60 +1,38 @@
 # Meteor Rush
 
-Complete project for the Module 3 arcade shooter game built in Unity.
+The player controls a spaceship, shoots enemies, avoids enemy bullets, and dodges meteor hazards.
 
-In this module, you build a complete 2D arcade shooter featuring player movement, projectile-based combat, enemy spawning, enemy attacks, collision detection, and sound effects.
+## Gameplay
 
-This repository contains the completed version of the game covered throughout the module.
+The goal is to survive as long as possible while destroying enemies and avoiding hazards.
 
----
+The player can move around the screen and shoot upward at enemies. Enemies spawn and shoot back at the player. Meteors also spawn near the midline of the screen after a short delay and slowly move toward the player's position from their initial launch direction.
 
-## Features
-
-* Player movement system
-* Player shooting system
-* Enemy spawning system
-* Enemy movement patterns
-* Enemy shooting system
-* Projectile collision detection
-* Sound effects
-* Complete arcade gameplay loop
-
----
-
-## Project Setup
-
-1. Clone or download this repository.
-2. Open the project using Unity Hub.
-3. Open the `Scenes` folder.
-4. Run `SampleScene` to play the game.
-
----
+The game ends when the player loses all health from enemy bullets or gets hit by a meteor.
 
 ## Controls
 
-| Action | Key               |
-| ------ | ----------------- |
-| Move   | WASD / Arrow Keys |
-| Shoot  | Left Mouse Button |
+- Move: Arrow Keys
+- Shoot: Mouse Click
 
----
+## Required Features Added
 
-## Folder Structure
+### Meteor Hazards
 
-| Folder   | Purpose                                           |
-| -------- | ------------------------------------------------- |
-| Audio    | Sound effects used throughout the game            |
-| Scenes   | Unity scenes                                      |
-| Scripts  | Gameplay scripts                                  |
-| Sprites  | Player, enemy, projectile, and background sprites |
+Meteor hazards were added to expand the base game. Meteors spawn near the midline/top half of the screen after a short delay. They slowly move toward the player's position based on where the player was when the meteor spawned.
 
----
+If a meteor hits the player, the game immediately ends.
 
-## Assets
+### Player Life System
 
-This project uses assets from Kenney.
+The player has a life system that allows multiple enemy bullet hits before losing. Life is displayed using player icons on the screen.
 
-Kenney Assets:
+Each time the player is hit by an enemy bullet, one life icon is removed. When all life icons are gone, the game ends.
 
-* https://kenney.nl/assets/space-shooter-extension
-* https://kenney.nl/assets/sci-fi-sounds
+### Score System
+
+A score system was added using UI text. The score increases 100 points when the player destroys enemies.
+
+### Game Over and Restart
+
+When the player loses, a game over panel appears on the screen. After a short delay, the game automatically restarts.
